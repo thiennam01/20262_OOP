@@ -1,0 +1,5 @@
+1. Java là pass by value.
+
+2. swap() không đổi vì Java truyền bản sao của reference.
+
+3. changeTitle() đổi vì object vẫn được tham chiếu tới cùng vùng nhớ.

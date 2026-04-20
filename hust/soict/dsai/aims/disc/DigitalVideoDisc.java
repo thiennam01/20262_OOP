@@ -6,46 +6,48 @@ public class DigitalVideoDisc {
     private String director;
     private int length;
     private float cost;
-
-    private static int nbDigitalVideoDiscs = 0; // Biến này để đếm tổng số đĩa
-    private int id; // Biến này là số thứ tự riêng của mỗi đĩa
-    // Constructor 1: title
+    private static int nbDigitalVideoDiscs = 0;
+    private int id;
+ // Constructor 1: title
     public DigitalVideoDisc(String title) {
         this.title = title;
-        nbDigitalVideoDiscs++; // Cứ tạo 1 đĩa là máy đếm nhảy thêm 1 số
-        this.id = nbDigitalVideoDiscs; // Gán cái số đó vào ID của đĩa
+        nbDigitalVideoDiscs++;
+        this.id = nbDigitalVideoDiscs;
     }
 
-    // Constructor 2: category, title, cost
+ // Constructor 2
     public DigitalVideoDisc(String category, String title, float cost) {
         this.category = category;
         this.title = title;
         this.cost = cost;
-        nbDigitalVideoDiscs++; // Cứ tạo 1 đĩa là máy đếm nhảy thêm 1 số
-        this.id = nbDigitalVideoDiscs; // Gán cái số đó vào ID của đĩa
+
+        nbDigitalVideoDiscs++;
+        this.id = nbDigitalVideoDiscs;
     }
 
-    // Constructor 3: director, category, title, cost
+    // Constructor 3
     public DigitalVideoDisc(String director, String category, String title, float cost) {
         this.director = director;
         this.category = category;
         this.title = title;
         this.cost = cost;
-        nbDigitalVideoDiscs++; // Cứ tạo 1 đĩa là máy đếm nhảy thêm 1 số
-        this.id = nbDigitalVideoDiscs; // Gán cái số đó vào ID của đĩa
+
+        nbDigitalVideoDiscs++;
+        this.id = nbDigitalVideoDiscs;
     }
 
-    // Constructor 4: full
+    // Constructor 4
     public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
         this.title = title;
         this.category = category;
         this.director = director;
         this.length = length;
         this.cost = cost;
-        nbDigitalVideoDiscs++; // Cứ tạo 1 đĩa là máy đếm nhảy thêm 1 số
-        this.id = nbDigitalVideoDiscs; // Gán cái số đó vào ID của đĩa
-    }
 
+        nbDigitalVideoDiscs++;
+        this.id = nbDigitalVideoDiscs;
+    }
+    
     // Getters (chỉ getter, không setter)
     public String getTitle() {
         return title;
@@ -66,5 +68,19 @@ public class DigitalVideoDisc {
     public float getCost() {
         return cost;
     }
-    public int getId() { return id; }
+    public int getId() {
+        return id;
+    }
+    public void setTitle(String title) {
+        this.title = title;
+    }
+    
+    @Override
+    public String toString() {
+        return "DVD - " + title + " - " + category + " - " + director + " - " + length + ": " + cost + " $";
+    }
+    
+    public boolean isMatch(String title) {
+        return this.title.equalsIgnoreCase(title);
+    }
 }

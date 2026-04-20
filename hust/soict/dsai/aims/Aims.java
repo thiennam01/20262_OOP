@@ -19,10 +19,10 @@ public class Aims {
         // Thêm đĩa thứ 3
         anOrder.addDigitalVideoDisc(dvd3);
 
-        // In tổng tiền xem có đúng không
+        // In tổng tiền 
         System.out.println("Tổng tiền là: " + anOrder.totalCost());
         
-        // KIỂM TRA ID (Cái này quan trọng nhất Lab 03)
+        // KIỂM TRA ID 
         System.out.println("ID của đĩa 1: " + dvd1.getId());
         System.out.println("ID của đĩa 2: " + dvd2.getId());
         System.out.println("ID của đĩa 3: " + dvd3.getId());

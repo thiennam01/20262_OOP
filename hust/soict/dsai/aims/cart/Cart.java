@@ -55,17 +55,61 @@ public class Cart {
 
         return sum;
     }
- // Cách 1: Cho phép ném nguyên 1 danh sách đĩa vào giỏ
-    public void addDigitalVideoDisc(DigitalVideoDisc [] dvdList) {
+ // 1. Thêm mảng DVD
+    public void addDigitalVideoDiscArray(DigitalVideoDisc[] dvdList) {
         for (DigitalVideoDisc dvd : dvdList) {
-            addDigitalVideoDisc(dvd); // Gọi lại cái hàm thêm 1 đĩa cũ của mày
+            addDigitalVideoDisc(dvd);
         }
     }
 
-    // Cách 2: Cho phép ném nhanh 2 cái đĩa vào cùng lúc
+    // 2. Thêm 2 DVD
     public void addDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2) {
         addDigitalVideoDisc(dvd1);
         addDigitalVideoDisc(dvd2);
+    }
+
+    // 3. Varargs 
+    public void addDigitalVideoDisc(DigitalVideoDisc... dvdList) {
+        for (DigitalVideoDisc dvd : dvdList) {
+            addDigitalVideoDisc(dvd);
+        }
+    }
+    
+    public void print() {
+        System.out.println("***********************CART***********************");
+        System.out.println("Ordered Items:");
+
+        float totalCost = 0;
+
+        for (int i = 0; i < qtyOrdered; i++) {
+            System.out.println((i + 1) + ". " + itemsOrdered[i].toString());
+            totalCost += itemsOrdered[i].getCost();
+        }
+
+        System.out.println("Total cost: " + totalCost);
+        System.out.println("***************************************************");
+    }
+    //Search
+    public DigitalVideoDisc searchById(int id) {
+        for (DigitalVideoDisc dvd : itemsOrdered) {
+            if (dvd != null && dvd.getId() == id) {
+                return dvd;
+            }
+        }
+        return null;
+    }
+
+    public void searchByTitle(String title) {
+        boolean found = false;
+        for (DigitalVideoDisc dvd : itemsOrdered) {
+            if (dvd != null && dvd.isMatch(title)) {
+                System.out.println(dvd);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("Not found");
+        }
     }
 }
 
