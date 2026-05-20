@@ -1,0 +1,62 @@
+10. Về phương thức equals()
+
+Trong phương thức equals(), trước tiên cần kiểm tra object truyền vào có phải Media hay không:
+
+if (!(o instanceof Media))
+return false;
+
+Nếu object không phải Media thì trả về false luôn.
+
+Việc này giúp tránh lỗi khi ép kiểu sang Media. Nếu không kiểm tra instanceof mà ép kiểu luôn thì có thể gây lỗi ClassCastException khi chạy chương trình.
+
+Ngoài ra việc override equals() giúp kiểm tra trùng media trong cart hoặc track trong CD dễ hơn.
+
+11. Về tính đa hình với toString()
+
+Khi tạo ArrayList<Media> rồi thêm Book, DVD, CD vào:
+
+ArrayList<Media> mediae = new ArrayList<>();
+
+Sau đó dùng vòng for để in:
+
+for (Media m : mediae) {
+System.out.println(m.toString());
+}
+
+thì Java sẽ tự gọi đúng hàm toString() của từng object.
+
+Ví dụ:
+
+* Book -> gọi Book.toString()
+* DVD -> gọi DigitalVideoDisc.toString()
+* CD -> gọi CompactDisc.toString()
+
+Mặc dù biến có kiểu Media nhưng Java vẫn xác định đúng object thực tế lúc runtime. Đây là tính đa hình (polymorphism) trong OOP.
+
+12. Comparable và Comparator
+
+Nếu dùng Comparable thì lớp Media nên implement Comparable<Media> vì tất cả media đều có thể cần sort.
+
+Hàm compareTo() có thể viết theo kiểu:
+
+* so sánh title trước
+* nếu title giống nhau thì so sánh cost
+
+Tuy nhiên Comparable chỉ hỗ trợ một kiểu sắp xếp mặc định.
+
+Trong bài lab lại cần:
+
+* sort theo title rồi cost
+* sort theo cost rồi title
+
+nên dùng Comparator sẽ phù hợp hơn vì có thể tạo nhiều class comparator khác nhau.
+
+Nếu DVD có cách sort riêng, ví dụ:
+
+* title
+* rồi length giảm dần
+* rồi cost
+
+thì nên tạo Comparator riêng cho DVD thay vì sửa compareTo() trong Media.
+
+Cách này dễ mở rộng hơn và không ảnh hưởng các loại media khác.
