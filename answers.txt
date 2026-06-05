@@ -1,0 +1,14 @@
+1. Khác biệt giữa Swing và AWT:
+   - AWT (Abstract Window Toolkit) là các thành phần heavyweight, phụ thuộc vào hệ điều hành của máy (Native UI). Giao diện hiển thị khác nhau trên các nền tảng khác nhau.
+   - Swing là các thành phần lightweight, viết hoàn toàn bằng Java. Giao diện đồng nhất trên mọi hệ điều hành và hỗ trợ Pluggable look-and-feel.
+
+2. Cài đặt các nút DEL và C trong NumberGrid:
+   - Nút 'C' gọi lệnh tfDisplay.setText("") để xóa toàn bộ ký tự.
+   - Nút 'DEL' sử dụng phương thức substring(0, length - 1) để cắt bỏ đi chữ số cuối cùng trong chuỗi hiển thị.
+
+3. Tính năng Eraser (Tẩy) trong Painter:
+   - Được thiết kế bằng cách sử dụng TitledPane chứa RadioButton nằm chung một ToggleGroup. Khi chọn chế độ Eraser, màu vẽ (Circle Fill Color) sẽ được chuyển thành màu trắng (Color.WHITE) trùng với màu nền của Pane để đạt hiệu ứng xóa.
+
+4. Cơ chế Data Binding trong Giỏ hàng (Cart Screen):
+   - Danh sách itemsOrdered trong lớp Cart được chuyển sang sử dụng kiểu dữ liệu ObservableList (thông qua FXCollections.observableArrayList()).
+   - Việc này giúp TableView của JavaFX tự động cập nhật, thêm mới hoặc xóa dòng trên giao diện mỗi khi có thay đổi trong bộ nhớ mà không cần viết hàm load lại giao diện thủ công.
